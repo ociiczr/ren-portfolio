@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { PROJECT_DOMAIN_FILTERS, PROJECTS } from '../data/projects';
 import { UI_COPY } from '../data/profile';
 import { ProjectCaseStudy, ProjectDomain } from '../types/portfolio';
+import { assetUrl } from '../utils/assetPath';
 
 const CardVisualPreview: React.FC<{
   project: ProjectCaseStudy;
@@ -14,7 +15,7 @@ const CardVisualPreview: React.FC<{
     return (
       <div className="cofounder-recessed relative h-48 overflow-hidden rounded-[14px] sm:h-52">
         <img
-          src="/images/starlink-automation-expo.jpg"
+          src={assetUrl('/images/starlink-automation-expo.jpg')}
           alt={
             lang === 'zh'
               ? '2024 台北國際自動化工業大展現場'
@@ -348,7 +349,7 @@ export const ProjectsSection: React.FC = () => {
                 <div className="lg:col-span-6">
                   <div className="cofounder-recessed relative aspect-[16/10] overflow-hidden rounded-[14px]">
                     <img
-                      src="/images/cm512-team-award.jpg"
+                      src={assetUrl('/images/cm512-team-award.jpg')}
                       alt={
                         lang === 'zh'
                           ? 'CM512 第五組期中競賽第三名頒獎合照'

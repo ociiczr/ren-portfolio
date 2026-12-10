@@ -11,8 +11,8 @@
 
 - **多分頁架構（Multi-Page Routes）**：拆分為首頁（`/`）、關於我（`/about`）、作品集（`/projects`）、STAR 個案詳情（`/projects/:slug`）與聯絡我（`/contact`），閱讀節奏俐落不冗長。
 - **Pixel Art UI × 暖調極簡排版**：融合 `cofounder.co` 暖雪花石膏留白與 Figma `Pixel Art UI Kit` 2px 實線邊框、硬陰影與按壓手感，搭配程序化 16-bit 像素草原 Hero 背景與 `Silkscreen` / `DotGothic16` 像素字體。
-- **可拖動像素小夥伴（`PixelCompanion`）**：右上／右下動態跟隨使用者頁面切換與滾動慣性，支援全視窗拖動與邊界智慧翻轉；僅於**點擊**時觸發跳躍與 12 句雙語台詞（無 hover 誤觸），手機版可自由縮小收納。
-- **台灣高雄像素世界地圖（`PixelWorldMap`）**：採用 Figma 2,789 格方塊世界地圖資料高亮標記台灣（`22.6273° N, 120.3014° E`），顯示即時 `Asia/Taipei (UTC+8)` 時鐘與可開合定位卡。
+- **可拖動像素小夥伴（`PixelCompanion`）**：右上／右下動態跟隨使用者頁面切換與滾動慣性，支援全視窗拖動、`localStorage` 座標記憶與邊界智慧翻轉；僅於**點擊**時觸發跳躍與 12 句雙語台詞（無 hover 誤觸），手機版可自由縮小收納。
+- **互動台灣像素世界地圖（`PixelWorldMap`）**：採用 Figma 2,789 格方塊世界地圖資料高亮標記台灣，支援「高雄（`KHH`）↔ 台北（`TPE`）」求學與展會足跡切換、「全圖 ↔ 台灣局部放大」視角切換，並顯示即時 `Asia/Taipei (UTC+8)` 時鐘。
 - **CM512 數據競賽互動分析儀（`CM512Analytics`）**：將 81 萬+筆交易實戰濃縮為 4 個互動分頁（2×2 象限探索、損益平衡折扣公式 `g* = d / (m - d)` 模擬器、營收與毛利悖論、年齡層分群與 A/B 實驗）。
 - **全站繁中 / EN 雙語切換**：即時切換介面與所有 STAR 個案內容，偏好自動保存於 `localStorage`。
 - **隱私優先與 Netlify 部署就緒**：內建 `netlify.toml`、`public/_redirects`（SPA 路由支援）與 `Netlify Forms` 聯絡表單骨架。
@@ -105,4 +105,3 @@ npm run preview
 3. **升級 Hero 16-bit 像素背景**：在生圖模型可用時，產製更精緻的日系溫馨像素校園／工作空間橫幅替換 `public/images/hero-pixel-bg.png`。
 4. **程式拆分與載入效能最佳化**：透過 `React.lazy` 對 `/about`、`/projects/:slug` 與 `CM512Analytics` 進行路由級 Code Splitting，壓低目前約 `518 kB` 的單一主 JS Bundle。
 5. **SEO / Open Graph 與 Netlify 正式上線**：補上 `og:image`（`1200×630`）、`og:title`、`og:description` 與 `twitter:card`，確保在 LinkedIn / LINE 貼連結時有完整預覽圖卡，並串接 Netlify 連續部署。
-6. **互動細節微調**：讓 `PixelWorldMap` 支援點擊切換「台北 ↔ 高雄」求學與活動足跡或局部放大台灣島嶼，並讓 `PixelCompanion` 的拖動座標記憶在 `localStorage`。

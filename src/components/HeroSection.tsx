@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Copy, User } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PROFILE, UI_COPY } from '../data/profile';
+import { assetUrl } from '../utils/assetPath';
 
 interface FloatingSkill {
   id: string;
@@ -120,7 +121,7 @@ export const HeroSection: React.FC = () => {
       className="relative flex min-h-[76vh] items-center overflow-hidden bg-[#1D6EC9] pt-24 pb-20 sm:min-h-[82vh] sm:pt-28 sm:pb-24"
     >
       <img
-        src="/images/hero-pixel-bg.png"
+        src={assetUrl('/images/hero-pixel-bg.png')}
         alt=""
         aria-hidden="true"
         className="pixelated pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"

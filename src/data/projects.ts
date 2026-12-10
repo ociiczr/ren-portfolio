@@ -1,4 +1,5 @@
 import { ProjectCaseStudy, ProjectDomain } from '../types/portfolio';
+import { assetUrl } from '../utils/assetPath';
 
 export const PROJECT_DOMAIN_FILTERS: {
   id: 'all' | ProjectDomain;
@@ -187,7 +188,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     gallery: [
       {
-        src: '/images/cm512-certificate.jpg',
+        src: assetUrl('/images/cm512-certificate.jpg'),
         alt: {
           zh: '國立中山大學管理學院智慧商業分析實務期中競賽第三名獎狀',
           en: 'NSYSU College of Management CM512 Midterm Competition 3rd Place Certificate',
@@ -199,7 +200,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
         aspect: 'portrait',
       },
       {
-        src: '/images/cm512-team-award.jpg',
+        src: assetUrl('/images/cm512-team-award.jpg'),
         alt: {
           zh: 'CM512 第五組期中競賽第三名頒獎合照',
           en: 'CM512 Team 5 3rd Place Award Ceremony Group Photo',
@@ -351,7 +352,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     links: [],
     gallery: [
       {
-        src: '/images/starlink-automation-expo.jpg',
+        src: assetUrl('/images/starlink-automation-expo.jpg'),
         alt: {
           zh: '2024 台北國際自動化工業大展智慧製造展區現場紀錄',
           en: 'On-site view at 2024 Taipei International Industrial Automation Expo',

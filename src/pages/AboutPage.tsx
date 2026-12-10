@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { PROFILE, UI_COPY } from '../data/profile';
+import { assetUrl } from '../utils/assetPath';
 import { PixelWorldMap } from '../components/PixelWorldMap';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { CredentialsSection } from '../components/CredentialsSection';
@@ -76,7 +77,7 @@ export const AboutPage: React.FC = () => {
             <div className="overflow-hidden rounded-md border-2 border-[#1E3445] bg-[#EBF9FF] p-2 shadow-[3px_3px_0px_#1E3445]">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded border border-[#1E3445]/20 bg-white">
                 <img
-                  src="/images/ren-portrait.jpg"
+                  src={assetUrl('/images/ren-portrait.jpg')}
                   alt={lang === 'zh' ? '程政仁個人大頭照' : 'Portrait of Ren Cheng'}
                   className="h-full w-full object-cover object-top"
                 />

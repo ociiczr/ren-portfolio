@@ -4,7 +4,18 @@
 
 ---
 
-## [v0.3.1] — GitHub 打包與程式碼清理（目前版本）
+## [v0.3.2] — 台灣地圖足跡切換與局部放大 × 小夥伴座標記憶
+
+### 變更摘要
+- **`src/components/PixelWorldMap.tsx`**：
+  - 新增「高雄（`KHH`）↔ 台北（`TPE`）」雙城市足跡切換，對應呈現中山／高科大求學與台北國際自動化展／連鎖加盟展 B2B 實戰脈絡，並於地圖上以虛線連接兩地標記節點。
+  - 新增「放大台灣 / 全圖視角（`Zoom Taiwan` / `World View`）」切換鈕，可由全球視角平滑切換至東亞與台灣局部放大視角（`viewBox="86 24 34 22"`），並於放大模式顯示 `KHH` / `TPE` 城市代碼。
+- **`src/components/PixelCompanion.tsx`**：
+  - 透過 `localStorage`（key: `ren_companion_pos`）持久化保存小夥伴的拖動座標，重整頁面或切換分頁後自動讀取並夾限於當前視窗可視範圍內；點擊右下角復位鈕（`RotateCcw`）時同步清除記憶回到預設角落。
+
+---
+
+## [v0.3.1] — GitHub 打包與程式碼清理
 
 ### 變更摘要
 - **Git 版本控制準備**：新增 `.gitignore`，排除 `node_modules/`、`dist/`、`tsconfig.tsbuildinfo`、`.vite/`、`.DS_Store` 與 `.env*` 等不應進版控的檔案。

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Eye, EyeOff, RotateCcw, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { BilingualText } from '../types/portfolio';
+import { assetUrl } from '../utils/assetPath';
 
 type SpritePose = 'idle' | 'runRight' | 'runLeft' | 'talk' | 'wave';
 type ActiveZone = 'home' | 'about' | 'portfolio' | 'detail' | 'contact';
@@ -102,6 +103,30 @@ const RANDOM_QUIPS: BilingualText[] = [
   },
 ];
 
+const STORAGE_POS_KEY = 'ren_companion_pos';
+
+function clampCompanionPos(pos: { x: number; y: number }, size: number) {
+  return {
+    x: Math.max(8, Math.min(window.innerWidth - size - 8, pos.x)),
+    y: Math.max(64, Math.min(window.innerHeight - size - 8, pos.y)),
+  };
+}
+
+function loadSavedCompanionPos(size: number): { x: number; y: number } | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_POS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { x?: unknown; y?: unknown };
+    if (typeof parsed.x === 'number' && typeof parsed.y === 'number' && Number.isFinite(parsed.x) && Number.isFinite(parsed.y)) {
+      return clampCompanionPos({ x: parsed.x, y: parsed.y }, size);
+    }
+  } catch {
+    // Ignore malformed storage
+  }
+  return null;
+}
+
 export const PixelCompanion: React.FC = () => {
   const { lang, t } = useLanguage();
   const location = useLocation();
@@ -116,7 +141,9 @@ export const PixelCompanion: React.FC = () => {
   );
   const [dragPose, setDragPose] = useState<'runRight' | 'runLeft' | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
+  const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(() =>
+    loadSavedCompanionPos(typeof window !== 'undefined' && window.innerWidth < 640 ? 64 : 96),
+  );
 
   const [frame, setFrame] = useState(0);
   const [isJumping, setIsJumping] = useState(false);
@@ -157,6 +184,20 @@ export const PixelCompanion: React.FC = () => {
     return 'home';
   }, [location.pathname]);
 
+  // Persist dragged position to localStorage (only when settled or cleared)
+  useEffect(() => {
+    if (isDragging) return;
+    try {
+      if (dragPos) {
+        window.localStorage.setItem(STORAGE_POS_KEY, JSON.stringify(dragPos));
+      } else {
+        window.localStorage.removeItem(STORAGE_POS_KEY);
+      }
+    } catch {
+      // Ignore storage quota or private mode errors
+    }
+  }, [dragPos, isDragging]);
+
   // Clamp dragged position on resize so companion stays inside viewport
   useEffect(() => {
     const onResize = () => {
@@ -165,10 +206,7 @@ export const PixelCompanion: React.FC = () => {
       const size = mobileNow ? 64 : 96;
       setDragPos((prev) => {
         if (!prev) return null;
-        return {
-          x: Math.max(8, Math.min(window.innerWidth - size - 8, prev.x)),
-          y: Math.max(64, Math.min(window.innerHeight - size - 8, prev.y)),
-        };
+        return clampCompanionPos(prev, size);
       });
     };
     onResize();
@@ -546,7 +584,7 @@ export const PixelCompanion: React.FC = () => {
           <div
             className="pixelated relative h-full w-full select-none"
             style={{
-              backgroundImage: "url('/images/player-sprite.png')",
+              backgroundImage: `url('${assetUrl('/images/player-sprite.png')}')`,
               backgroundRepeat: 'no-repeat',
               backgroundSize: `${sheetW}px ${sheetH}px`,
               backgroundPosition: `${bgPosX}px ${bgPosY}px`,
